@@ -1,15 +1,15 @@
-run = "uvicorn main:app --host=0.0.0.0 --port=8080"
-
-[interpreter]
 entrypoint = "main.py"
+modules = ["python-3.11"]
 
 [nix]
-channel = "stable-23_11"
-packages = [
-  "python311",
-  "openssl",
-  "libxcrypt"
-]
+channel = "stable-25_05"
 
-[env]
-PORT = "8080"
+[unitTest]
+language = "python3"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix"]
+
+[deployment]
+run = ["python3", "main.py"]
+deploymentTarget = "cloudrun"
